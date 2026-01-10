@@ -3,26 +3,26 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Void Vikings</title>
   <subtitle>News and information about an epic space shooter from Ugly Beard Games.</subtitle>
-  <link href="https://voidvikings.com/voidvikingsweb/feed/feed.xml" rel="self" />
-  <link href="https://voidvikings.com/voidvikingsweb/" />
+  <link href="https://voidvikings.com/feed/feed.xml" rel="self" />
+  <link href="https://voidvikings.com/" />
   <updated>2019-03-08T00:00:00Z</updated>
-  <id>https://voidvikings.com/voidvikingsweb/</id>
+  <id>https://voidvikings.com/</id>
   <author>
     <name>uglybeard</name>
   </author>
   <entry>
     <title>Void Vikings is on Xbox One!</title>
-    <link href="https://voidvikings.com/voidvikingsweb/posts/void-vikings-is-released-on-xbox-one/" />
+    <link href="https://voidvikings.com/posts/void-vikings-is-released-on-xbox-one/" />
     <updated>2019-03-08T00:00:00Z</updated>
-    <id>https://voidvikings.com/voidvikingsweb/posts/void-vikings-is-released-on-xbox-one/</id>
+    <id>https://voidvikings.com/posts/void-vikings-is-released-on-xbox-one/</id>
     <content type="html">&lt;!-- [![](images/Branded.png)](https://www.microsoft.com/en-us/p/void-vikings/9nlbbngwj4pb) --&gt;
 &lt;!-- ![Cover Art](/assets/Branded.png) --&gt;</content>
   </entry>
   <entry>
     <title>Void Vikings is released on Steam</title>
-    <link href="https://voidvikings.com/voidvikingsweb/posts/void-vikings-is-released-on-steam/" />
+    <link href="https://voidvikings.com/posts/void-vikings-is-released-on-steam/" />
     <updated>2016-11-02T00:00:00Z</updated>
-    <id>https://voidvikings.com/voidvikingsweb/posts/void-vikings-is-released-on-steam/</id>
+    <id>https://voidvikings.com/posts/void-vikings-is-released-on-steam/</id>
     <content type="html">&lt;p&gt;We&#39;ve released Void Vikings into Early Access on Steam.&lt;/p&gt;
 &lt;iframe src=&quot;http://store.steampowered.com/widget/440660/&quot; frameborder=&quot;0&quot; width=&quot;646&quot; height=&quot;190&quot;&gt;&lt;/iframe&gt;
 </content>
