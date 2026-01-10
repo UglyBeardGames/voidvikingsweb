@@ -1,0 +1,726 @@
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Crawlers and Brawlers 2.0 Release!</title>
+		<meta name="description" content="News and information about an epic space shooter from Ugly Beard Games.">
+		<link rel="icon" href="/voidvikingsweb/icon/Thumbnail.ico" type="image/x-icon>
+		<link rel=" alternate"="" title="Void Vikings">
+		
+		
+		
+		<style>/* This is an arbitrary CSS string added to the bundle */
+/* Defaults */
+:root {
+	--font-family: "Open Sans", sans-serif;
+	--font-family-monospace: Consolas, Menlo, Monaco, Andale Mono WT, Andale Mono, Lucida Console, Lucida Sans Typewriter, DejaVu Sans Mono, Bitstream Vera Sans Mono, Liberation Mono, Nimbus Mono L, Courier New, Courier, monospace;
+	--font-family-design: "Motiva Sans", Sans-serif;
+	--font-family-title: "Lato";
+}
+
+/* Theme colors */
+:root {
+	--color-gray-20: #e0e0e0;
+	--color-gray-50: #C0C0C0;
+	--color-gray-90: #333;
+
+	--color-black: #000000;
+	--color-white: #fff;
+
+	--background-color: #fff;
+
+	--color-offwhite: #e5e5e5;
+
+	--body-background-color: #222222;
+
+	--content-panel-color: #333333;
+
+	--text-color: var(--color-offwhite);
+	--text-color-link: #082840;
+	--text-color-link-active: #5f2b48;
+	--text-color-link-visited: #17050F;
+
+	--syntax-tab-size: 2;
+
+	--hover-color: #ff6663;
+}
+
+.site-header{
+	background-color: transparent;
+    border-bottom: 0;
+}
+
+.site-header-wrapper{
+
+	margin: 0 auto;
+	max-width: 1000px;
+}
+
+.site-branding{
+	min-height: 0;
+    padding: 6% 1rem;
+	margin: 0 2%;
+}
+
+.custom-logo{
+	
+	width: 100%;
+	height: 100%;
+}
+
+.custom-logo img{
+	
+}
+
+.site-title{
+	font-size: 2.7rem;
+    line-height: 1.1852;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.site-content{
+	padding: 2em;
+}
+
+.site-header{
+ 	background-image: url("/crawlersandbrawlersweb/img/cropped-cropped-SteamLibraryHeader1.png");
+ 	background-size: cover;
+  	background-position: bottom center;
+  	background-repeat: no-repeat;
+  	overflow: hidden
+}
+
+#main_content{
+	margin: 0 auto;
+	max-width: 1000px;
+}
+
+#secondary{
+	padding: 2em 0;
+	display: none;
+}
+
+#buy-now{
+	display: flex;
+	flex-direction: column;
+	text-align: center;
+}
+
+.has-large-font-size{
+	font-size: 26px;
+	margin: 0;
+}
+
+footer{
+	
+	margin: 0 auto;
+	max-width: 1000px;
+	background-color: var(--content-panel-color);
+}
+
+#built-with{
+	
+  	font-size: 12px;
+  	line-height: 2.2em;
+  	padding: 2.2em 0.5em;
+  	text-align: center;
+}
+
+/* Global stylesheet */
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	
+	margin: 0;
+	font-family: var(--font-family);
+	font-size: 15px;
+	color: var(--text-color);
+	background-color: var(--body-background-color);
+	
+}
+html {
+	font-size: 62.5%;
+	overflow-y: scroll;
+}
+
+#main_content{
+	clear:both;
+
+	display: grid;
+  	grid-template-columns: 1fr; /* Single column by default (mobile) */
+  	gap: 20px; /* Space between columns */
+	justify-content: start;
+}
+
+/* Switches to two columns on screens wider than 768px */
+@media (min-width: 768px) {
+  #main_content {
+    grid-template-columns: 1fr 0.4fr; /* Two equal columns */
+  }
+}
+
+
+
+#skip-link {
+	text-decoration: none;
+	background: var(--background-color);
+	color: var(--text-color);
+}
+
+/* Prevent visually-hidden skip link fom pushing content around when focused */
+#skip-link.visually-hidden:focus {
+	position: absolute;
+	top: 1rem;
+	left: 1rem;
+	/* Ensure it is positioned on top of everything else when it is shown */
+	z-index: 999;
+}
+
+/* https://www.a11yproject.com/posts/how-to-hide-content/ */
+.visually-hidden:not(:focus):not(:active) {
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+nav{
+	
+	line-height: 1.625;
+	width: 100%;
+	background-color: #8c8c8c;
+	clear: both;
+	display: block;
+	float: left;
+}
+
+.entry-title{
+	margin-top: 0;
+	margin-bottom: 1em;
+}
+
+/* Nav */
+.nav {
+	gap: .5em 1em;
+	padding: 0;
+	list-style: none;
+	margin: 0 7.6%;
+	font-size: 13px;
+	color: var(--foreground-color);
+	background-color:  #8c8c8c;
+	box-shadow: rgba(0, 0, 0, 0.4) 0px 1px 2px;
+}
+.nav-item {
+	
+	font-size: 16px;
+	line-height: 1.625;
+	float: left;
+	position: relative;
+	box-sizing: content-box;
+}
+
+a{
+	color: #ff6663;
+	text-decoration: none;
+}
+a:hover{
+	color: rgba(255, 102, 99, 0.8);;
+}
+
+.nav-item:hover{
+	background-color: var(--hover-color);
+}
+
+.nav-item a{
+	line-height:3.333em;
+	display: block;
+	padding: 0 1.2125em;
+}
+
+
+
+a.nav-link {
+	flex-grow: 1;
+	font-size: 1em; /* 16px /16 */
+	font-weight: 400;
+	font-family: var(--font-family-title);
+	text-decoration: none;
+	color: var(--color-white);
+}
+
+a.nav-link:link:hover {
+	color: var(--color-white);
+}
+
+.mini-sidebar{
+	padding: 2em;
+	margin-bottom: 1em;
+	background-color: var(--content-panel-color);
+}
+
+.mini-sidebar h2{
+	margin-top: 0;
+	font-size: 32px;
+}
+
+time{
+	font-size: 80%;
+	color: rgb(193, 193, 193);
+}
+
+.small-post,
+.small-page{
+	padding: 2em;
+	margin-bottom: 1em;
+	
+	background-color: var(--content-panel-color);
+}
+
+.post-link {
+	
+	color: var(--color-white);
+	flex-grow: 1;
+	font-size: 32px; /* 16px /16 */
+	font-weight: 700;
+	text-decoration: none;
+}
+.post-link:hover {
+	color: var(--hover-color);
+}
+
+
+/* Posts list */
+.postlist {
+	counter-reset: start-from var(--postlist-index);
+	list-style: none;
+	padding: 0;
+	margin-bottom: 5em;
+	
+}
+.postlist-item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	counter-increment: start-from -1;
+	margin-bottom: 1em;
+}
+
+.postlist-date,
+.postlist-item:before {
+	font-size: 0.8125em; /* 13px /16 */
+	color: var(--color-gray-90);
+}
+.postlist-date {
+	word-spacing: -0.5px;
+}
+
+a.postlist-link {
+	font-size: 16px; /* 19px /16 */
+	font-weight: 500;
+	flex-basis: calc(100% - 1.5rem);
+	
+	text-decoration: none;
+	
+}
+
+a.postlist-link:hover{
+	text-decoration: none;
+}
+
+a.postlist-big-link {
+	font-size: 1.1875em; /* 19px /16 */
+	font-weight: 500;
+	flex-basis: calc(100% - 1.5rem);
+	
+	text-decoration: none;
+	
+	color: var(--color-black);
+}
+
+a.postlist-big-link:hover{
+	color: #41a62a;
+	text-decoration: none;
+}
+
+.postlist-item-active .postlist-link {
+	font-weight: bold;
+}
+
+
+
+/* Mobile: Hidden menu, visible hamburger */
+.menu-toggle { display: block; }
+.nav { display: none; flex-direction: column; }
+
+/* ADD THIS NEW RULE */
+.nav.active {
+  display: flex; /* Shown only when JavaScript toggles the 'active' class */
+}
+
+/* Container for the bars */
+.menu-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px; /* Space between bars */
+  padding: 10px;
+}
+
+
+/* Desktop: Visible horizontal menu, hidden hamburger */
+@media (min-width: 768px) {
+  .menu-toggle { display: none; }
+  .nav { display: flex; flex-direction: row; }
+  #secondary{display:block;}
+}
+
+
+/* The individual bars */
+.bar {
+  width: 30px;
+  height: 3px;
+  background-color: #DDD; /* Icon color */
+  border-radius: 2px;
+  transition: all 0.15s ease-in-out; /* Smooth animation */
+}
+
+/* ANIMATION: Turn into an 'X' when active */
+.active .bar:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.active .bar:nth-child(2) {
+  opacity: 0; /* Hide middle bar */
+}
+
+.active .bar:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF */
+/* OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF */
+/* OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF */
+/* OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF */
+/* OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF  OLD STUFF */
+/**
+ * okaidia theme for JavaScript, CSS and HTML
+ * Loosely based on Monokai textmate theme by http://www.monokai.nl/
+ * @author ocodia
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+	color: #f8f8f2;
+	background: none;
+	text-shadow: 0 1px rgba(0, 0, 0, 0.3);
+	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	font-size: 1em;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	word-wrap: normal;
+	line-height: 1.5;
+
+	-moz-tab-size: 4;
+	-o-tab-size: 4;
+	tab-size: 4;
+
+	-webkit-hyphens: none;
+	-moz-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+	padding: 1em;
+	margin: .5em 0;
+	overflow: auto;
+	border-radius: 0.3em;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+	background: #272822;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+	padding: .1em;
+	border-radius: .3em;
+	white-space: normal;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: #8292a2;
+}
+
+.token.punctuation {
+	color: #f8f8f2;
+}
+
+.token.namespace {
+	opacity: .7;
+}
+
+.token.property,
+.token.tag,
+.token.constant,
+.token.symbol,
+.token.deleted {
+	color: #f92672;
+}
+
+.token.boolean,
+.token.number {
+	color: #ae81ff;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+	color: #a6e22e;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string,
+.token.variable {
+	color: #f8f8f2;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.function,
+.token.class-name {
+	color: #e6db74;
+}
+
+.token.keyword {
+	color: #66d9ef;
+}
+
+.token.regex,
+.token.important {
+	color: #fd971f;
+}
+
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+.token.italic {
+	font-style: italic;
+}
+
+.token.entity {
+	cursor: help;
+}
+/*
+ * New diff- syntax
+ */
+
+pre[class*="language-diff-"] {
+	--eleventy-code-padding: 1.25em;
+	padding-left: var(--eleventy-code-padding);
+	padding-right: var(--eleventy-code-padding);
+}
+.token.deleted {
+	background-color: hsl(0, 51%, 37%);
+	color: inherit;
+}
+.token.inserted {
+	background-color: hsl(126, 31%, 39%);
+	color: inherit;
+}
+
+/* Make the + and - characters unselectable for copy/paste */
+.token.prefix.unchanged,
+.token.prefix.inserted,
+.token.prefix.deleted {
+	-webkit-user-select: none;
+	user-select: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding-top: 2px;
+	padding-bottom: 2px;
+}
+.token.prefix.inserted,
+.token.prefix.deleted {
+	width: var(--eleventy-code-padding);
+	background-color: rgba(0,0,0,.2);
+}
+
+/* Optional: full-width background color */
+.token.inserted:not(.prefix),
+.token.deleted:not(.prefix) {
+	display: block;
+	margin-left: calc(-1 * var(--eleventy-code-padding));
+	margin-right: calc(-1 * var(--eleventy-code-padding));
+	text-decoration: none; /* override del, ins, mark defaults */
+	color: inherit; /* override del, ins, mark defaults */
+}</style>
+		
+
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+		<link href="https://fonts.googleapis.com/css2?family=Fugaz+One&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Saira+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+	</head>
+	<body>
+		<div id="page" class="site">
+			<a href="#main" id="skip-link" class="visually-hidden">Skip to main content</a>
+
+			<header class="site-header">
+				<div class="site-header-wrapper">
+					<div class="site-branding">
+						<a class="custom-logo-link" href="/voidvikingsweb/" rel="home">
+							<picture><source type="image/avif" srcset="/voidvikingsweb/.11ty/image/?src=content%5Cassets%5CHeader.png&width=1200&format=avif&via=transform 1200w"><source type="image/webp" srcset="/voidvikingsweb/.11ty/image/?src=content%5Cassets%5CHeader.png&width=1200&format=webp&via=transform 1200w"><img loading="lazy" decoding="async" class="custom-logo" src="/voidvikingsweb/.11ty/image/?src=content%5Cassets%5CHeader.png&width=1200&format=png&via=transform" alt="Ugly Beard Games" width="1200" height="150"></picture>
+						</a>
+					</div>
+				</div>
+			</header>
+
+			
+			<nav>
+				<div class="site-header-wrapper">
+
+
+				<!-- Hamburger button for mobile only -->
+				<button class="menu-toggle" id="mobile-menu-btn" aria-label="Open Menu">
+					<span class="bar"></span>
+					<span class="bar"></span>
+					<span class="bar"></span>
+				</button>
+
+				<h2 class="visually-hidden" id="top-level-navigation-menu">Top level navigation menu</h2>
+				<ul class="nav" id="nav-list">
+					<li class="nav-item"><a class="nav-link" href="/voidvikingsweb/">Home</a></li>
+					<li class="nav-item"><a class="nav-link" href="http://store.steampowered.com/app/462860/Crawlers_and_Brawlers/">Buy it on Steam!</a></li>
+					<li class="nav-item"><a class="nav-link" href="https://www.xbox.com/en-us/games/store/Crawlers-And-Brawlers/9PK9P9ZR2L41">Buy it on Xbox!</a></li>
+					<li class="nav-item"><a class="nav-link" href="http://www.uglybeardgames.com/privacy">Privacy Policy</a></li>
+				</ul>
+				</div>
+			</nav>
+			
+			<div id="main_content">
+
+				<div id="content" class="site-content">
+					<div id="primary" class="content-area">
+						<main id="main" class="site-main" role="main">
+							
+
+
+
+<div class="small-post">
+
+	
+
+<h1 id="crawlers-and-brawlers-2-0-release">Crawlers and Brawlers 2.0 Release!</h1>
+
+<ul class="post-metadata">
+	<li><time datetime="2020-04-29">29 April 2020</time></li>
+</ul>
+
+<p>Version 2.0 is now available on Xbox/Windows via the Microsoft Store. Steam has also been updated to 2.0.</p>
+<p>We are seeing a number of crashes in our reports, however many of them are not providing information to investigate. If you hit a crash/issue and are willing to provide us with information please send us an e-mail. Our e-mail address is on our <a href="http://www.crawlersandbrawlers.com/help/">Help! page.</a> Those using the steam build can use the send data button on the crash reporter.</p>
+
+<ul class="links-nextprev"><li class="links-nextprev-prev">← Previous<br> <a href="/voidvikingsweb/posts/crawlers-and-brawlers-crawloween-update/">Crawlers And Brawlers Crawloween Update!</a></li>
+</ul>
+</div>
+
+						</main><!-- .site-main -->
+					</div><!-- .content-area -->
+				</div>
+
+				
+				<div class="secondary" id="secondary">
+
+				<div class="mini-sidebar" id="buy-now">
+
+					<p class="has-text-align-center has-large-font-size"><strong>GET IT NOW!</strong></p>
+
+					<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained">
+						<div class="wp-block-group__inner-container">
+							<p class="has-text-align-center"><a href="https://store.steampowered.com/app/462860/Crawlers_and_Brawlers/">STEAM</a></p>
+							<p class="has-text-align-center"><a href="https://www.xbox.com/en-us/games/store/Crawlers-And-Brawlers/9PK9P9ZR2L41" data-type="link" data-id="https://www.xbox.com/en-us/games/store/Crawlers-And-Brawlers/9PK9P9ZR2L41">XBOX</a></p>
+							<p class="has-text-align-center"><a href="https://apps.microsoft.com/detail/9PK9P9ZR2L41">MICROSOFT</a></p>
+						</div>
+					</div>
+
+				</div>
+				<div class="mini-sidebar" id="recent-posts">
+					
+					
+					<h2 id="recent-posts-2">Recent Posts</h2>
+
+					
+					
+					<ul class="postlist">
+	<li class="postlist-item">
+		<a href="/voidvikingsweb/posts/crawlers-and-brawlers-2-0-release/" class="postlist-link">Crawlers and Brawlers 2.0 Release!</a>
+	</li>
+	<li class="postlist-item">
+		<a href="/voidvikingsweb/posts/crawlers-and-brawlers-crawloween-update/" class="postlist-link">Crawlers And Brawlers Crawloween Update!</a>
+	</li>
+	<li class="postlist-item">
+		<a href="/voidvikingsweb/posts/crawlers-and-brawlers-is-available/" class="postlist-link">Crawlers and Brawlers is available!</a>
+	</li>
+</ul>
+
+
+					
+					
+
+					
+					
+
+					<a class="mini-link" href="/voidvikingsweb/feed/feed.xml">RSS Feed</a>
+				</div>
+				</div>
+
+				
+			</div>
+								
+
+			<heading-anchors>
+				
+			</heading-anchors>
+
+			<footer>
+				<div id="built-with">
+					<p class="p-footer">
+						Copyright © 2016 Ugly Beard Games LLC 
+					</p>
+				</div>
+			</footer>
+		</div>
+
+		<!-- This page `/posts/crawlers-and-brawlers-2-0-release/` was built on 2026-01-10T17:59:43.581Z -->
+		<script type="module" src="/voidvikingsweb/dist/V11MkKTbO3.js"></script>
+
+		
+		
+	</body>
+</html>
